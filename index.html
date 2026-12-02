@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travasa i colori</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: allegro, da giochino da bar, chiaro e senza fronzoli
+   IDEA: una mensola di vetreria da laboratorio, con la brocca al centro sopra
+   PICTURE: le bottiglie stesse, grandi, sulle mensole di legno
+   COLOUR and TYPE: lilla chiaro / prugna notte, legno caldo, accento corallo; Fredoka
+   LAYOUT: barra comandi, brocca, due mensole da 5, banner fisso in basso */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf3ff,#1b0f26);--ink:light-dark(#2a1636,#f6eefc);--soft:light-dark(#6d5a7c,#bba7cc);
+--glass:light-dark(#9c8aae,#cdbfe0);--glassbg:light-dark(rgba(255,255,255,.75),rgba(255,255,255,.06));
+--wood:#b97a48;--wood2:#8a5530;--acc:#ff5a5f;--card:light-dark(#ffffff,#2a1a38);--line:light-dark(#e6d8f0,#3d2a4e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Fredoka,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px;-webkit-tap-highlight-color:transparent}
+main{max-width:760px;margin:0 auto;padding:16px max(4vw,12px) 24px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.05;margin:0;font-weight:700}
+.stat{color:var(--soft);font-size:16px}.stat b{color:var(--ink);font-variant-numeric:tabular-nums}
+.how{color:var(--soft);font-size:15px;margin:6px 0 12px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.bar button{font:500 16px Fredoka,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.bar button.main{background:var(--acc);border-color:var(--acc);color:#fff}
+.bar button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.msg{min-height:24px;font-size:15px;color:var(--soft);margin:0 0 4px}
+.rack{--w:clamp(42px,10vw,62px);display:grid;gap:clamp(18px,4vw,30px);justify-items:center;padding-top:clamp(16px,3vw,28px)}
+.shelf{display:flex;justify-content:center;gap:clamp(10px,3vw,24px);padding:0 clamp(8px,2vw,18px) 0;position:relative;width:100%}
+.shelf::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;border-radius:3px;background:linear-gradient(var(--wood),var(--wood2));box-shadow:0 6px 10px rgba(60,20,0,.25)}
+.ctr{background:none;border:0;padding:calc(var(--w)*.35) 0 0;cursor:pointer;transition:transform .18s ease;position:relative;border-radius:10px}
+.ctr.sel{transform:translateY(calc(var(--w)*-.3))}
+.ctr.hint .glass{box-shadow:0 0 0 4px var(--acc)}
+.ctr.shake{animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.ctr.tiltL{transform:translateY(calc(var(--w)*-.3)) rotate(-24deg)}.ctr.tiltR{transform:translateY(calc(var(--w)*-.3)) rotate(24deg)}
+.glass{display:flex;flex-direction:column-reverse;width:var(--w);height:calc(var(--w)*3);border:3px solid var(--glass);border-top-width:0;
+ border-radius:4px 4px calc(var(--w)*.5) calc(var(--w)*.5);overflow:hidden;background:var(--glassbg);position:relative;transition:box-shadow .2s}
+.glass::after{content:"";position:absolute;left:14%;top:8%;width:12%;height:70%;border-radius:8px;background:rgba(255,255,255,.35);pointer-events:none}
+.bottle::before{content:"";position:absolute;top:calc(var(--w)*.18);left:50%;transform:translateX(-50%);width:calc(var(--w)*.62);height:calc(var(--w)*.2);border:3px solid var(--glass);border-bottom:0;border-radius:6px 6px 0 0}
+.liq{flex:none;width:100%;transition:height .25s}
+.liq+.liq{box-shadow:inset 0 -1px 0 rgba(0,0,0,.08)}
+.jug .glass{width:calc(var(--w)*2.1);height:calc(var(--w)*2.9);border-radius:6px 6px calc(var(--w)*.45) calc(var(--w)*.45);overflow:hidden}
+.jug{padding-right:calc(var(--w)*.55)}
+.jug .handle{position:absolute;right:0;top:calc(var(--w)*.75);width:calc(var(--w)*.7);height:calc(var(--w)*1.5);border:calc(var(--w)*.13) solid var(--glass);border-left:0;border-radius:0 40% 40% 0}
+.jug .spout{position:absolute;left:calc(var(--w)*-.18);top:calc(var(--w)*.2);width:calc(var(--w)*.4);height:calc(var(--w)*.3);border-top:3px solid var(--glass);border-left:3px solid var(--glass);transform:skewX(-30deg);border-radius:6px 0 0 0}
+.full-line{position:absolute;left:0;right:0;top:0;border-top:2px dashed var(--glass);opacity:.8}
+.tag{display:flex;align-items:center;gap:8px;justify-content:center;font-size:15px;color:var(--soft);margin-top:8px}
+.tag i{width:18px;height:18px;border-radius:50%;display:inline-block;border:2px solid var(--card);box-shadow:0 0 0 1px var(--glass)}
+.ad{position:fixed;left:0;right:0;bottom:0;height:72px;display:grid;place-items:center;background:var(--card);border-top:1px solid var(--line);z-index:5;padding:6px env(safe-area-inset-right) calc(6px + env(safe-area-inset-bottom)) env(safe-area-inset-left)}
+.adslot{width:min(728px,96vw);height:56px;display:grid;place-items:center;border:2px dashed var(--line);border-radius:8px;color:var(--soft);font-size:14px;text-align:center}
+.win{position:fixed;inset:0;background:rgba(20,8,30,.55);display:none;place-items:center;z-index:10;padding:20px}
+.win.on{display:grid}
+.win div{background:var(--card);border-radius:20px;padding:28px 26px;max-width:340px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.win h2{font-size:32px;margin:0 0 6px;line-height:1.05}.win p{margin:0 0 18px;color:var(--soft)}
+.win button{font:600 17px Fredoka,sans-serif;min-height:48px;padding:0 24px;border-radius:24px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.ctr,.liq,.glass{transition:none}.ctr.shake{animation:none}}
+</style>
+</head>
+<body>
+<main>
+ <header><h1>Travasa i colori</h1><div class="stat">Mosse <b id="mv">0</b> · Livello <b id="lv">1</b></div></header>
+ <p class="how">Tocca una bottiglia, poi quella in cui versare. Si versa solo sopra lo stesso colore o in una bottiglia vuota. La brocca accetta solo il suo colore e va riempita fino alla linea.</p>
+ <div class="bar">
+  <button id="undo">↶ Annulla</button>
+  <button id="hint">Suggerimento</button>
+  <button id="restart">Ricomincia</button>
+  <button id="new" class="main">Nuovo livello</button>
+ </div>
+ <p class="msg" id="msg" aria-live="polite"></p>
+ <div class="rack" id="rack"></div>
+</main>
+
+<aside class="ad" aria-label="Pubblicità">
+ <!-- BANNER PUBBLICITARIO: sostituire il div qui sotto con il codice AdSense (o altro circuito) -->
+ <div class="adslot">Spazio pubblicitario · 728×90 / 320×50</div>
+</aside>
+
+<div class="win" id="win" role="dialog" aria-modal="true" aria-labelledby="wt">
+ <div><h2 id="wt">Bravo!</h2><p id="wp"></p><button id="next">Livello successivo</button></div>
+</div>
+
+<script>
+{
+/*LOGIC-START*/
+const PAL=['#e63946','#ff9f1c','#ffd60a','#8ac926','#2a9d8f','#4cc9f0','#3a56d4','#8338ec','#ff70a6'];
+const NAMES=['rosso','arancio','giallo','verde','petrolio','azzurro','blu','viola','rosa'];
+const CAP=4,PCAP=6,PSTART=2,J=10;
+const cap=i=>i===J?PCAP:CAP;
+const top=x=>x[x.length-1];
+const mono=x=>x.every(y=>y===x[0]);
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function canPour(c,a,b,pc){
+ if(a===b||!c[a].length||c[b].length>=cap(b))return false;
+ const t=top(c[a]);
+ if(b===J&&t!==pc)return false;
+ return !c[b].length||top(c[b])===t;
+}
+function doPour(c,a,b){
+ const t=top(c[a]);let m=0;
+ while(c[a].length&&top(c[a])===t&&c[b].length<cap(b)){c[b].push(c[a].pop());m++}
+ return m;
+}
+function won(c){
+ if(c[J].length!==PCAP)return false;
+ for(let i=0;i<J;i++){const x=c[i];if(x.length&&!(x.length===CAP&&mono(x)))return false}
+ return true;
+}
+function solve(c0,pc,limit=200000){
+ const c=c0.map(x=>x.slice()),seen=new Set(),path=[];let n=0;
+ const key=()=>c.slice(0,J).map(x=>x.join('')).sort().join('|')+'#'+c[J].length;
+ const order=[J,0,1,2,3,4,5,6,7,8,9];
+ function dfs(){
+  if(won(c))return true;
+  if(++n>limit)return false;
+  const k=key();if(seen.has(k))return false;seen.add(k);
+  for(let a=0;a<J;a++){
+   const s=c[a];if(!s.length||(s.length===CAP&&mono(s)))continue;
+   for(const b of order){
+    if(!canPour(c,a,b,pc))continue;
+    if(!c[b].length&&mono(s))continue;
+    const m=doPour(c,a,b);path.push([a,b]);
+    if(dfs())return true;
+    path.pop();for(let k=0;k<m;k++)c[a].push(c[b].pop());
+   }
+  }
+  return false;
+ }
+ return dfs()?path:null;
+}
+function gen(){
+ for(let t=0;t<200;t++){
+  const cols=shuffle(PAL.map((_,i)=>i)),pc=cols[0],pool=[];
+  cols.forEach(k=>{for(let i=0;i<CAP;i++)pool.push(k)});
+  shuffle(pool);
+  const c=[];for(let i=0;i<9;i++)c.push(pool.slice(i*CAP,i*CAP+CAP));
+  c.push([]);
+  if(c.some(x=>x.length===CAP&&mono(x)))continue;
+  c.push(Array(PSTART).fill(pc));
+  const sol=solve(c,pc,60000);
+  if(sol&&sol.length>=14)return{c,pc};
+ }
+ return null;
+}
+/*LOGIC-END*/
+const $=id=>document.getElementById(id);
+let S,start,hist=[],sel=-1,moves=0,level=1,busy=false;
+const save=()=>{try{localStorage.setItem('travasa-lv',level)}catch(e){}};
+try{level=+localStorage.getItem('travasa-lv')||1}catch(e){}
+function glassHTML(x,cp){return x.map(k=>`<span class="liq" style="height:${100/cp}%;background:${PAL[k]}"></span>`).join('')}
+function render(){
+ const c=S.c,b=i=>`<button class="ctr bottle${i===sel?' sel':''}" data-i="${i}" aria-label="Bottiglia ${i+1}: ${c[i].length?c[i].map(k=>NAMES[k]).join(', '):'vuota'}"><span class="glass">${glassHTML(c[i],CAP)}</span></button>`;
+ $('rack').innerHTML=
+  `<div><button class="ctr jug${sel===J?' sel':''}" data-i="${J}" aria-label="Brocca ${NAMES[S.pc]}: ${c[J].length} su ${PCAP}"><span class="spout"></span><span class="glass"><span class="full-line"></span>${glassHTML(c[J],PCAP)}</span><span class="handle"></span></button>
+   <div class="tag"><i style="background:${PAL[S.pc]}"></i>Brocca: solo ${NAMES[S.pc]}</div></div>
+  <div class="shelf">${[0,1,2,3,4].map(b).join('')}</div>
+  <div class="shelf">${[5,6,7,8,9].map(b).join('')}</div>`;
+ $('mv').textContent=moves;$('lv').textContent=level;
+ $('undo').disabled=!hist.length;
+}
+function newGame(){
+ $('msg').textContent='Preparo le bottiglie…';
+ setTimeout(()=>{
+  const g=gen();
+  if(!g){$('msg').textContent='Riprova: premi Nuovo livello.';return}
+  S=g;start=g.c.map(x=>x.slice());hist=[];sel=-1;moves=0;
+  $('msg').textContent='';render();
+ },20);
+}
+function el(i){return $('rack').querySelector(`[data-i="${i}"]`)}
+function shake(i){const e=el(i);if(!e)return;e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake')}
+function pour(a,b){
+ busy=true;
+ const ea=el(a),eb=el(b);
+ const ra=ea.getBoundingClientRect(),rb=eb.getBoundingClientRect();
+ ea.classList.add(rb.left<ra.left?'tiltL':'tiltR');
+ setTimeout(()=>{
+  hist.push(S.c.map(x=>x.slice()));
+  doPour(S.c,a,b);moves++;sel=-1;busy=false;render();
+  if(won(S.c)){
+   $('wp').textContent=`Livello ${level} completato in ${moves} mosse.`;
+   level++;save();$('win').classList.add('on');$('next').focus();
+  }
+ },matchMedia('(prefers-reduced-motion:reduce)').matches?0:260);
+}
+$('rack').addEventListener('click',e=>{
+ const t=e.target.closest('.ctr');if(!t||busy||!S)return;
+ const i=+t.dataset.i;
+ $('rack').querySelectorAll('.hint').forEach(x=>x.classList.remove('hint'));
+ $('msg').textContent='';
+ if(sel<0){
+  if(!S.c[i].length){shake(i);return}
+  sel=i;render();return;
+ }
+ if(sel===i){sel=-1;render();return}
+ if(canPour(S.c,sel,i,S.pc)){pour(sel,i);return}
+ if(i===J&&S.c[sel].length&&top(S.c[sel])!==S.pc)$('msg').textContent=`La brocca accetta solo il ${NAMES[S.pc]}.`;
+ if(S.c[i].length&&!(i===J)){sel=i;render();return}
+ shake(i);
+});
+$('undo').onclick=()=>{if(!hist.length||busy)return;S.c=hist.pop();moves++;sel=-1;render()};
+$('restart').onclick=()=>{if(busy||!S)return;S.c=start.map(x=>x.slice());hist=[];sel=-1;moves=0;$('msg').textContent='';render()};
+$('new').onclick=()=>{if(!busy)newGame()};
+$('next').onclick=()=>{$('win').classList.remove('on');newGame()};
+$('hint').onclick=()=>{
+ if(busy||!S)return;
+ const sol=solve(S.c,S.pc);
+ sel=-1;render();
+ if(!sol){$('msg').textContent='Da qui non c’è soluzione: annulla qualche mossa o ricomincia.';return}
+ const[a,b]=sol[0];el(a).classList.add('hint');el(b).classList.add('hint');
+ $('msg').textContent=`Prova a versare dalla bottiglia ${a+1} ${b===J?'nella brocca':'nella bottiglia '+(b+1)}.`;
+};
+newGame();
+}
+</script>
+</body>
+</html>
